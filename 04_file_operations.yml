@@ -1,0 +1,15 @@
+- name: file operations
+  hosts: servers
+  become: true
+  tasks:
+    - name: create a folder
+      ansible.builtin.file:
+        path: /root/ansible/
+        state: directory
+        mode: '0755'
+    - name: create file
+      copy:
+        dest: /root/ansible/abc.txt
+        content: |
+          "hello from ansible"
+        mode: '0755'

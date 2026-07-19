@@ -1,0 +1,6 @@
+- name: gather facts
+  hosts: servers
+  become: yes
+  tasks:
+    - name: gather facts
+      setup:

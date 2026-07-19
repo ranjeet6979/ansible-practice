@@ -1,0 +1,26 @@
+- name: install packages
+  hosts: servers
+  become: yes
+
+  tasks:
+    - name: install vim
+      package:
+        state: present
+        name: vim
+    - name: install wget
+      package:
+        state: present
+        name: wget
+    - name: install tree
+      package:
+        name: tree
+        state: present
+    - name: verify tree installed
+      command: tree --version
+      changed_when: false
+      register: tree_version
+      when: ansible_os_family == "RedHat" 
+    - name: tree output
+      debug:
+        msg: "{{ tree_version.stdout }}"
+      when: ansible_os_family == "RedHat"

@@ -1,0 +1,6 @@
+- name: pnig check
+  hosts: servers
+
+  tasks:
+    - name: ping check
+      ping:

@@ -1,0 +1,9 @@
+- name: gahter facts
+  hosts: servers
+  become: yes
+  tasks:
+    - debug:
+        msg: "Gathering facts from the servers {{ ansible_facts['distribution'] }} {{ ansible_distribution_version }}"
+    - debug:
+        var: ansible_facts
+      tags: all_facts
